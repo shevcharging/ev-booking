@@ -377,6 +377,10 @@
     var currentSlots = chargerSlotsMap[selectedCharger] || [];
     var availableCount = 0;
     var now = new Date();
+    var dateParts = selectedDate.split('-');
+    var baseYear = parseInt(dateParts[0], 10);
+    var baseMonth = parseInt(dateParts[1], 10) - 1;
+    var baseDay = parseInt(dateParts[2], 10);
 
     currentSlots.forEach(function(slot) {
       var key = selectedDate + '_' + selectedCharger + '_' + slot;
@@ -391,7 +395,7 @@
       var endHour = parseInt(endTimes[0], 10);
       var endMin = parseInt(endTimes[1], 10);
       
-      var slotEndDate = new Date(selectedDate);
+      var slotEndDate = new Date(baseYear, baseMonth, baseDay);
       if (endHour < startHour || (endHour === startHour && endMin < startMin)) {
         slotEndDate.setDate(slotEndDate.getDate() + 1);
       }
